@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Hook - مولد المقدمة الذكية</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .container {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        max-width: 600px;
+        width: 100%;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      }
+
+      h1 {
+        color: #1a1a2e;
+        text-align: center;
+        margin-bottom: 10px;
+        font-size: 2em;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: #666;
+        margin-bottom: 30px;
+      }
+
+      .input-group {
+        margin-bottom: 20px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #ddd;
+        border-radius: 10px;
+        font-size: 16px;
+        transition: border-color 0.3s;
+      }
+
+      input[type="text"]:focus {
+        outline: none;
+        border-color: #4a90e2;
+      }
+
+      button {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(135deg, #4a90e2, #357abd);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(74, 144, 226, 0.4);
+      }
+
+      .result {
+        margin-top: 30px;
+        padding: 20px;
+        background: #f8f9fa;
+        border-radius: 10px;
+        border-right: 4px solid #4a90e2;
+      }
+
+      .result h3 {
+        color: #1a1a2e;
+        margin-bottom: 10px;
+      }
+
+      .result p {
+        color: #333;
+        font-size: 18px;
+        line-height: 1.6;
+      }
+
+      .error {
+        background: #fee;
+        border-right-color: #e74c3c;
+        color: #c0392b;
+      }
+
+      .footer {
+        text-align: center;
+        margin-top: 30px;
+        color: #999;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>⚡ Smart Hook</h1>
+      <p class="subtitle">مولد المقدمة الذكية للفيديوهات</p>
+
+      <form method="POST">
+        {% csrf_token %}
+        <div class="input-group">
+          <label for="topic">موضوع الفيديو:</label>
+          <input
+            type="text"
+            id="topic"
+            name="topic"
+            value="{{ user_topic }}"
+            placeholder="أدخل موضوع الفيديو..."
+            required
+          />
+        </div>
+        <button type="submit">✨ توليد المقدمة</button>
+      </form>
+
+      {% if hook_result %}
+      <div class="result">
+        <h3>📝 المقدمة المُنتَجة:</h3>
+        <p>{{ hook_result }}</p>
+      </div>
+      {% endif %}
+
+      <p class="footer">Powered by AI • Gemini</p>
+    </div>
+  </body>
+</html>
